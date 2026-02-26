@@ -1,0 +1,30 @@
+{
+  "agent_name": "Appointment Scheduler Agent",
+  "agent_id": "69a010095fed26b186572de6",
+  "description": "Creates Google Calendar events for appointment requests captured during calls, using caller details and preferred time from the call log",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "event_created": "boolean",
+    "event_title": "string",
+    "event_date": "string",
+    "event_time": "string",
+    "event_duration": "string",
+    "calendar_link": "string",
+    "confirmation_message": "string",
+    "conflict_detected": "boolean",
+    "alternative_times": "string"
+  },
+  "example_response": {
+    "event_created": false,
+    "event_title": "sample string",
+    "event_date": "sample string",
+    "event_time": "sample string",
+    "event_duration": "sample string",
+    "calendar_link": "sample string",
+    "confirmation_message": "sample string",
+    "conflict_detected": false,
+    "alternative_times": "sample string"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "agents": {
+    "Voice Receptionist Agent": {
+      "agent_id": "69a00fe45b61f44b7feefc91",
+      "agent_type": "voice",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "alloy"
+      },
+      "has_knowledge_base": true,
+      "rag_id": "69a00fd300c2d274880efd9d",
+      "rag_name": "voicefirstbusinessknowledgebaseytgo",
+      "tools": [],
+      "is_voice_agent": true
+    },
+    "Appointment Scheduler Agent": {
+      "agent_id": "69a010095fed26b186572de6",
+      "agent_type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "voice_config": null,
+      "has_knowledge_base": false,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "action_names": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS"],
+          "tool_source": "composio"
+        }
+      ],
+      "is_voice_agent": false
+    }
+  },
+  "knowledge_bases": {
+    "VoiceFirst Business Knowledge Base": {
+      "rag_id": "69a00fd300c2d274880efd9d",
+      "rag_name": "voicefirstbusinessknowledgebaseytgo",
+      "description": "Knowledge base containing business information, FAQs, services, hours, and location details for the Voice Receptionist Agent to answer caller questions",
+      "linked_agent": "Voice Receptionist Agent",
+      "linked_agent_id": "69a00fe45b61f44b7feefc91"
+    }
+  },
+  "schedules": {},
+  "agent_ids": [
+    "69a00fe45b61f44b7feefc91",
+    "69a010095fed26b186572de6"
+  ],
+  "rag_ids": [
+    "69a00fd300c2d274880efd9d"
+  ]
+}

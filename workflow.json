@@ -1,0 +1,89 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Call / Dashboard Action",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a00fe45b61f44b7feefc91",
+        "agent_type": "voice",
+        "has_knowledge_base": true,
+        "rag_id": "69a00fd300c2d274880efd9d"
+      },
+      {
+        "id": "appointment_scheduler",
+        "type": "Agent",
+        "label": "Appointment Scheduler Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a010095fed26b186572de6",
+        "agent_type": "json"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Call Log / Calendar Event",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_receptionist"
+      },
+      {
+        "source": "voice_receptionist",
+        "target": "appointment_scheduler"
+      },
+      {
+        "source": "appointment_scheduler",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a00fe45b61f44b7feefc91",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "alloy"
+      },
+      "has_knowledge_base": true,
+      "rag_id": "69a00fd300c2d274880efd9d",
+      "rag_name": "voicefirstbusinessknowledgebaseytgo",
+      "tools": []
+    },
+    {
+      "agent_id": "69a010095fed26b186572de6",
+      "name": "Appointment Scheduler Agent",
+      "type": "json",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "voice_config": null,
+      "has_knowledge_base": false,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "action_names": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS"],
+          "tool_source": "composio"
+        }
+      ]
+    }
+  ]
+}
